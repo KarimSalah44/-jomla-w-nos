@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جملة ونص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --ink: #0D0A06;
+    --ink-2: #1A1409;
+    --cream: #F5EDD8;
+    --cream-2: #EDE0C4;
+    --white: #FEFCF7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--cream);
+  }
+
+  /* ── Animated Background ── */
+  .bg-layer {
+    position: fixed; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, #2a1f05 0%, var(--ink) 60%);
+    overflow: hidden;
+  }
+  .bg-layer::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle 600px at 20% 80%, rgba(201,168,76,.07) 0%, transparent 70%),
+      radial-gradient(circle 400px at 80% 20%, rgba(201,168,76,.05) 0%, transparent 70%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+  @keyframes bgPulse {
+    from { opacity: .6; transform: scale(1); }
+    to   { opacity: 1;  transform: scale(1.05); }
+  }
+
+  /* Arabic calligraphic noise texture via SVG */
+  .bg-layer::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── Orbiting particles ── */
+  .particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    background: var(--gold);
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: .4; }
+    90%  { opacity: .15; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+
+  /* ── Main wrapper ── */
+  .wrapper {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 60px 20px 80px;
+  }
+
+  /* ── Card ── */
+  .card {
+    width: 100%; max-width: 460px;
+    opacity: 0; transform: translateY(40px);
+    animation: cardIn .9s cubic-bezier(.22,1,.36,1) .3s forwards;
+  }
+  @keyframes cardIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Top ornament ── */
+  .ornament {
+    text-align: center; margin-bottom: 10px;
+    opacity: 0; animation: fadeIn .6s ease .8s forwards;
+  }
+  .ornament svg { width: 180px; opacity: .55; }
+
+  /* ── Logo / avatar area ── */
+  .avatar-wrap {
+    display: flex; justify-content: center; margin-bottom: 28px;
+    opacity: 0; animation: scaleIn .7s cubic-bezier(.34,1.56,.64,1) .5s forwards;
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(.6); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .avatar-ring {
+    position: relative;
+    width: 130px; height: 130px;
+  }
+  .avatar-ring::before, .avatar-ring::after {
+    content: '';
+    position: absolute; inset: -6px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+  }
+  .avatar-ring::before {
+    border-top-color: var(--gold);
+    border-right-color: var(--gold);
+    animation: spin 4s linear infinite;
+  }
+  .avatar-ring::after {
+    border-bottom-color: var(--gold-light);
+    border-left-color: var(--gold-light);
+    inset: -12px;
+    animation: spin 6s linear infinite reverse;
+    opacity: .4;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .avatar-inner {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2a1e07 0%, #1a1206 100%);
+    border: 2px solid rgba(201,168,76,.3);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(201,168,76,.2), inset 0 0 30px rgba(0,0,0,.5);
+  }
+  .avatar-inner img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  /* ── Name ── */
+  .store-name {
+    text-align: center; margin-bottom: 6px;
+    opacity: 0; animation: fadeIn .7s ease .7s forwards;
+  }
+  .store-name h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.4rem, 8vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--cream-2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    letter-spacing: .02em;
+  }
+  .store-name .tagline {
+    font-size: .85rem;
+    font-weight: 300;
+    color: rgba(245,237,216,.5);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 20px 0 28px;
+    opacity: 0; animation: fadeIn .6s ease .9s forwards;
+  }
+  .divider-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,.4), transparent);
+  }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  /* ── Bio ── */
+  .bio {
+    text-align: center; margin-bottom: 32px;
+    opacity: 0; animation: fadeIn .6s ease 1s forwards;
+  }
+  .bio p {
+    font-size: .97rem;
+    line-height: 1.8;
+    color: rgba(245,237,216,.72);
+    font-weight: 400;
+  }
+  .bio .badge-row {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    border: 1px solid rgba(201,168,76,.25);
+    background: rgba(201,168,76,.08);
+    font-size: .78rem;
+    color: var(--gold-light);
+    font-weight: 600;
+    letter-spacing: .03em;
+    transition: all .3s;
+  }
+  .badge:hover {
+    background: rgba(201,168,76,.16);
+    border-color: rgba(201,168,76,.5);
+    transform: translateY(-1px);
+  }
+
+  /* ── Social Links ── */
+  .links-title {
+    text-align: center; margin-bottom: 18px;
+    opacity: 0; animation: fadeIn .6s ease 1.1s forwards;
+  }
+  .links-title span {
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: rgba(245,237,216,.35);
+    font-weight: 600;
+  }
+
+  .links-grid {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .link-btn {
+    display: flex; align-items: center;
+    padding: 16px 22px;
+    border-radius: 16px;
+    text-decoration: none;
+    position: relative; overflow: hidden;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, border-color .2s ease;
+    opacity: 0; transform: translateX(30px);
+  }
+  .link-btn:hover {
+    transform: translateX(-4px) scale(1.015);
+  }
+  .link-btn:active { transform: scale(.97); }
+
+  /* Shine sweep on hover */
+  .link-btn::after {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent);
+    transition: left .5s ease;
+    pointer-events: none;
+  }
+  .link-btn:hover::after { left: 150%; }
+
+  .link-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+  .link-info { flex: 1; }
+  .link-info .link-name {
+    font-size: .95rem; font-weight: 700;
+    display: block; color: var(--white);
+  }
+  .link-info .link-desc {
+    font-size: .75rem; font-weight: 400;
+    color: rgba(255,255,255,.5);
+    display: block; margin-top: 1px;
+  }
+  .link-arrow {
+    font-size: .8rem;
+    opacity: .4;
+    transition: opacity .2s, transform .2s;
+    color: var(--white);
+    margin-right: 4px;
+  }
+  .link-btn:hover .link-arrow { opacity: 1; transform: translateX(-4px); }
+
+  /* ── Platform Colors ── */
+  /* WhatsApp */
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #0a1f12 0%, #071a0e 100%);
+    border-color: rgba(37,211,102,.2);
+    box-shadow: 0 4px 24px rgba(37,211,102,.08);
+  }
+  .btn-whatsapp:hover { box-shadow: 0 8px 32px rgba(37,211,102,.2); }
+  .btn-whatsapp .link-icon { background: rgba(37,211,102,.15); color: #25D366; }
+
+  /* Instagram */
+  .btn-instagram {
+    background: linear-gradient(135deg, #1a0d18 0%, #150910 100%);
+    border-color: rgba(225,48,108,.2);
+    box-shadow: 0 4px 24px rgba(225,48,108,.08);
+  }
+  .btn-instagram:hover { box-shadow: 0 8px 32px rgba(225,48,108,.2); }
+  .btn-instagram .link-icon {
+    background: linear-gradient(135deg, rgba(253,29,29,.15), rgba(193,53,132,.15));
+    color: #f77737;
+  }
+
+  /* Facebook */
+  .btn-facebook {
+    background: linear-gradient(135deg, #0a0f1c 0%, #070c18 100%);
+    border-color: rgba(24,119,242,.2);
+    box-shadow: 0 4px 24px rgba(24,119,242,.08);
+  }
+  .btn-facebook:hover { box-shadow: 0 8px 32px rgba(24,119,242,.2); }
+  .btn-facebook .link-icon { background: rgba(24,119,242,.15); color: #1877F2; }
+
+  /* TikTok */
+  .btn-tiktok {
+    background: linear-gradient(135deg, #0a0a0a 0%, #060606 100%);
+    border-color: rgba(105,201,208,.2);
+    box-shadow: 0 4px 24px rgba(105,201,208,.05);
+  }
+  .btn-tiktok:hover { box-shadow: 0 8px 32px rgba(105,201,208,.18); }
+  .btn-tiktok .link-icon { background: rgba(105,201,208,.12); color: #69C9D0; }
+
+  /* YouTube */
+  .btn-youtube {
+    background: linear-gradient(135deg, #1a0a0a 0%, #150707 100%);
+    border-color: rgba(255,0,0,.18);
+    box-shadow: 0 4px 24px rgba(255,0,0,.06);
+  }
+  .btn-youtube:hover { box-shadow: 0 8px 32px rgba(255,0,0,.18); }
+  .btn-youtube .link-icon { background: rgba(255,0,0,.13); color: #FF0000; }
+
+  /* Snapchat */
+  .btn-snapchat {
+    background: linear-gradient(135deg, #1a1800 0%, #141200 100%);
+    border-color: rgba(255,252,0,.18);
+    box-shadow: 0 4px 24px rgba(255,252,0,.05);
+  }
+  .btn-snapchat:hover { box-shadow: 0 8px 32px rgba(255,252,0,.15); }
+  .btn-snapchat .link-icon { background: rgba(255,252,0,.12); color: #FFFC00; }
+
+  /* Telegram */
+  .btn-telegram {
+    background: linear-gradient(135deg, #071525 0%, #051020 100%);
+    border-color: rgba(0,136,204,.2);
+    box-shadow: 0 4px 24px rgba(0,136,204,.06);
+  }
+  .btn-telegram:hover { box-shadow: 0 8px 32px rgba(0,136,204,.2); }
+  .btn-telegram .link-icon { background: rgba(0,136,204,.15); color: #0088CC; }
+
+  /* Phone */
+  .btn-phone {
+    background: linear-gradient(135deg, #1a1507 0%, #140f03 100%);
+    border-color: rgba(201,168,76,.25);
+    box-shadow: 0 4px 24px rgba(201,168,76,.08);
+  }
+  .btn-phone:hover { box-shadow: 0 8px 32px rgba(201,168,76,.2); }
+  .btn-phone .link-icon { background: rgba(201,168,76,.15); color: var(--gold); }
+
+  /* Location */
+  .btn-location {
+    background: linear-gradient(135deg, #0d1a1a 0%, #091414 100%);
+    border-color: rgba(52,211,153,.2);
+    box-shadow: 0 4px 24px rgba(52,211,153,.06);
+  }
+  .btn-location:hover { box-shadow: 0 8px 32px rgba(52,211,153,.18); }
+  .btn-location .link-icon { background: rgba(52,211,153,.13); color: #34D399; }
+
+  /* ── Stagger animation for links ── */
+  .link-btn:nth-child(1)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.1s forwards; }
+  .link-btn:nth-child(2)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.2s forwards; }
+  .link-btn:nth-child(3)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.3s forwards; }
+  .link-btn:nth-child(4)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.4s forwards; }
+  .link-btn:nth-child(5)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.5s forwards; }
+  .link-btn:nth-child(6)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.6s forwards; }
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 40px; text-align: center;
+    opacity: 0; animation: fadeIn .6s ease 2.1s forwards;
+  }
+  .footer-ornament { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 14px; }
+  .footer-ornament span { font-family: 'Amiri', serif; font-size: 1.5rem; color: rgba(201,168,76,.35); }
+  .footer p {
+    font-size: .72rem;
+    color: rgba(245,237,216,.2);
+    letter-spacing: .1em;
+  }
+
+  .ks-credit {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: .65rem;
+    color: rgba(245,237,216,.18);
+    text-decoration: none;
+    letter-spacing: .12em;
+    transition: color .3s;
+  }
+  .ks-credit:hover { color: rgba(201,168,76,.5); }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ── Color glow on click (per platform) ── */
+  .link-btn:active { transform: scale(.97); }
+
+  .btn-telegram.pressed   { box-shadow: 0 0 0 2px rgba(0,136,204,.7),   0 0 24px rgba(0,136,204,.5)   !important; border-color: rgba(0,136,204,.8)   !important; }
+  .btn-facebook.pressed   { box-shadow: 0 0 0 2px rgba(24,119,242,.7),  0 0 24px rgba(24,119,242,.5)  !important; border-color: rgba(24,119,242,.8)  !important; }
+  .btn-tiktok.pressed     { box-shadow: 0 0 0 2px rgba(105,201,208,.7), 0 0 24px rgba(105,201,208,.5) !important; border-color: rgba(105,201,208,.8) !important; }
+  .btn-whatsapp.pressed   { box-shadow: 0 0 0 2px rgba(37,211,102,.7),  0 0 24px rgba(37,211,102,.5)  !important; border-color: rgba(37,211,102,.8)  !important; }
+  .btn-phone.pressed      { box-shadow: 0 0 0 2px rgba(201,168,76,.8),  0 0 24px rgba(201,168,76,.6)  !important; border-color: rgba(201,168,76,.9)  !important; }
+  .btn-location.pressed   { box-shadow: 0 0 0 2px rgba(52,211,153,.7),  0 0 24px rgba(52,211,153,.5)  !important; border-color: rgba(52,211,153,.8)  !important; }
+
+  /* ── Ripple effect ── */
+  .ripple {
+    position: absolute; border-radius: 50%;
+    width: 10px; height: 10px;
+    background: rgba(255,255,255,.25);
+    transform: scale(0);
+    animation: rippleAnim .6s linear;
+    pointer-events: none;
+  }
+  @keyframes rippleAnim {
+    to { transform: scale(20); opacity: 0; }
+  }
+
+  /* ── Cursor glow ── */
+  .cursor-glow {
+    position: fixed; pointer-events: none;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,.06) 0%, transparent 70%);
+    transform: translate(-50%,-50%);
+    z-index: 0;
+    transition: transform .1s linear;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="wrapper">
+  <div class="card">
+
+    <!-- Ornament top -->
+    <div class="ornament">
+      <svg viewBox="0 0 300 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="20" x2="110" y2="20" stroke="url(#g1)" stroke-width="1"/>
+        <polygon points="130,10 140,20 130,30 120,20" fill="#C9A84C" opacity=".7"/>
+        <polygon points="150,14 158,20 150,26 142,20" fill="#E8C97A" opacity=".5"/>
+        <polygon points="170,10 180,20 170,30 160,20" fill="#C9A84C" opacity=".7"/>
+        <line x1="190" y1="20" x2="300" y2="20" stroke="url(#g2)" stroke-width="1"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#C9A84C" stop-opacity="0"/>
+            <stop offset="1" stop-color="#C9A84C" stop-opacity=".6"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#C9A84C" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#C9A84C" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Avatar -->
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img src="https://iili.io/Btovltf.png" alt="جملة ونص">
+        </div>
+      </div>
+    </div>
+
+    <!-- Name -->
+    <div class="store-name">
+      <h1>جملة ونص</h1>
+      <span class="tagline">ملابس · أزياء · موضة</span>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Bio -->
+    <div class="bio">
+      <p>أحدث صيحات الموضة بأفضل الأسعار 🌟<br>ملابس عالية الجودة لكل المقاسات</p>
+      <div class="badge-row">
+        <span class="badge"><i class="fa-solid fa-star" style="font-size:.7rem"></i> جودة عالية</span>
+        <span class="badge"><i class="fa-solid fa-truck" style="font-size:.7rem"></i> توصيل سريع</span>
+        <span class="badge"><i class="fa-solid fa-tag" style="font-size:.7rem"></i> أسعار منافسة</span>
+      </div>
+    </div>
+
+    <!-- Links title -->
+    <div class="links-title"><span>تواصل معنا</span></div>
+
+    <!-- Social Links -->
+    <div class="links-grid">
+
+      <a href="https://t.me/jomla_w_nos" class="link-btn btn-telegram" target="_blank">
+        <div class="link-icon"><i class="fa-brands fa-telegram"></i></div>
+        <div class="link-info">
+          <span class="link-name">تيليجرام</span>
+          <span class="link-desc">قناة العروض والأوفرات</span>
+        </div>
+        <i class="fa-solid fa-chevron-left link-arrow"></i>
+      </a>
+
+      <a href="https://facebook.com/jomla.w.nos" class="link-btn btn-facebook" target="_blank">
+        <div class="link-icon"><i class="fa-brands fa-facebook"></i></div>
+        <div class="link-info">
+          <span class="link-name">فيسبوك</span>
+          <span class="link-desc">صفحتنا الرسمية</span>
+        </div>
+        <i class="fa-solid fa-chevron-left link-arrow"></i>
+      </a>
+
+      <a href="https://tiktok.com/@jomla_w_nos" class="link-btn btn-tiktok" target="_blank">
+        <div class="link-icon"><i class="fa-brands fa-tiktok"></i></div>
+        <div class="link-info">
+          <span class="link-name">تيك توك</span>
+          <span class="link-desc">فيديوهات المنتجات</span>
+        </div>
+        <i class="fa-solid fa-chevron-left link-arrow"></i>
+      </a>
+
+      <a href="https://whatsapp.com/channel/0000000000" class="link-btn btn-whatsapp" target="_blank">
+        <div class="link-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div class="link-info">
+          <span class="link-name">قناة الواتس اب</span>
+          <span class="link-desc">اشترك في قناتنا لمتابعة كل جديد</span>
+        </div>
+        <i class="fa-solid fa-chevron-left link-arrow"></i>
+      </a>
+
+      <a href="tel:+201000000000" class="link-btn btn-phone">
+        <div class="link-icon"><i class="fa-solid fa-phone"></i></div>
+        <div class="link-info">
+          <span class="link-name">اتصل بنا</span>
+          <span class="link-desc">01217776455</span>
+        </div>
+        <i class="fa-solid fa-chevron-left link-arrow"></i>
+      </a>
+
+      <a href="https://maps.google.com/?q=جملة+ونص" class="link-btn btn-location" target="_blank">
+        <div class="link-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="link-info">
+          <span class="link-name">موقعنا</span>
+          <span class="link-desc">اضغط لعرض على الخريطة</span>
+        </div>
+        <i class="fa-solid fa-chevron-left link-arrow"></i>
+      </a>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-ornament">
+        <span></span>
+        <div style="height:1px;width:60px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent)"></div>
+        <span></span>
+      </div>
+      <p>© 2025 جملة ونص · جميع الحقوق محفوظة</p>
+      <a href="https://wa.me/201217776455" class="ks-credit" target="_blank">صنع بواسطة KS</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ── Floating particles
+  function createParticle() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}vw;
+      animation-duration:${8+Math.random()*12}s;
+      animation-delay:${Math.random()*5}s;
+    `;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 25000);
+  }
+  setInterval(createParticle, 600);
+  for(let i=0;i<8;i++) setTimeout(createParticle, i*200);
+
+  // ── Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top  = e.clientY + 'px';
+  });
+
+  // ── Glow press effect on buttons
+  document.querySelectorAll('.link-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      // ripple
+      const r = document.createElement('span');
+      r.className = 'ripple';
+      const rect = this.getBoundingClientRect();
+      r.style.left = (e.clientX - rect.left - 5) + 'px';
+      r.style.top  = (e.clientY - rect.top  - 5) + 'px';
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 700);
+      // glow press
+      this.classList.add('pressed');
+      setTimeout(() => this.classList.remove('pressed'), 600);
+    });
+  });
+
+  // ── Gold shimmer on title every few seconds
+  const title = document.querySelector('.store-name h1');
+  setInterval(() => {
+    title.style.filter = 'brightness(1.3)';
+    setTimeout(() => title.style.filter = '', 600);
+  }, 4000);
+</script>
+</body>
+</html>
