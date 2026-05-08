@@ -1,658 +1,522 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>جملة ونص | لملابس الأطفال</title>
-    <meta name="description" content="جُملة ونص - نقدم أحدث تشكيلة من ملابس الأطفال بأعلى خامة وأفضل أسعار الجملة في مصر.">
-    <link rel="canonical" href="https://jomlawnos.netlify.app/"> 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="جُملة ونص | لملابس الأطفال">
-    <meta property="og:description" content="أفضل موديلات ملابس الأطفال بأسعار لا تقبل المنافسة.">
-    <meta property="og:url" content="https://jomlawnos.netlify.app/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جملة ونص | ملابس الأطفال</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --pink:#EC4899; --pink-dark:#BE185D; --pink-light:#FCE7F3;
+  --pink-soft:#FDF2F8; --white:#fff; --text:#3B0764; --text-light:#9D174D;
+  --shadow:0 4px 24px rgba(236,72,153,.12); --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--white);color:var(--text);direction:rtl;overflow-x:hidden;}
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ClothingStore",
-      "name": "جُملة ونص لملابس الأطفال",
-      "description": "متجر متخصص في بيع ملابس الأطفال بأسعار الجملة.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "EG"
-      },
-      "priceRange": "$"
-    }
-    </script>
-    <style>
-  :root {
-    --gold: #C9A84C;
-    --gold-light: #E8C97A;
-    --gold-dark: #8B6914;
-    --ink: #0D0A06;
-    --ink-2: #1A1409;
-    --cream: #F5EDD8;
-    --cream-2: #EDE0C4;
-    --white: #FEFCF7;
-  }
+/* ===== TOP TICKER ===== */
+.top-ticker{background:linear-gradient(90deg,#BE185D,#9D174D);overflow:hidden;padding:9px 0;position:relative;}
+.top-ticker::before,.top-ticker::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;}
+.top-ticker::before{right:0;background:linear-gradient(to left,#9D174D,transparent);}
+.top-ticker::after{left:0;background:linear-gradient(to right,#BE185D,transparent);}
+.ticker-track{display:flex;width:max-content;animation:ticker 28s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 32px;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;}
+.ticker-item i{color:#fda4cf;font-size:12px;}
+.ticker-dot{color:#fda4cf;font-size:8px;}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(50%)}}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ===== NAVBAR ===== */
+nav{background:var(--white);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 16px rgba(236,72,153,.1);position:sticky;top:0;z-index:100;}
 
-  body {
-    font-family: 'Cairo', sans-serif;
-    background: var(--ink);
-    min-height: 100vh;
-    overflow-x: hidden;
-    color: var(--cream);
-  }
+/* LOGO */
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-img-wrap{position:relative;width:52px;height:52px;flex-shrink:0;}
+.logo-img-wrap img{width:52px;height:52px;border-radius:14px;object-fit:cover;display:block;box-shadow:0 4px 14px rgba(236,72,153,.3);}
+.logo-img-fallback{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--pink-dark));display:none;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:0 4px 14px rgba(236,72,153,.3);}
+.logo-text-wrap{line-height:1.15;}
+.logo-text-wrap strong{font-size:22px;font-weight:900;color:var(--pink-dark);display:block;letter-spacing:-0.5px;}
+.logo-text-wrap span{font-size:11px;color:var(--text-light);font-weight:600;}
 
-  /* ── Animated Background ── */
-  .bg-layer {
-    position: fixed; inset: 0; z-index: 0;
-    background: radial-gradient(ellipse 80% 60% at 50% -10%, #2a1f05 0%, var(--ink) 60%);
-    overflow: hidden;
-  }
-  .bg-layer::before {
-    content: '';
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(circle 600px at 20% 80%, rgba(201,168,76,.07) 0%, transparent 70%),
-      radial-gradient(circle 400px at 80% 20%, rgba(201,168,76,.05) 0%, transparent 70%);
-    animation: bgPulse 8s ease-in-out infinite alternate;
-  }
-  @keyframes bgPulse {
-    from { opacity: .6; transform: scale(1); }
-    to   { opacity: 1;  transform: scale(1.05); }
-  }
+.nav-cta{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;border:none;padding:10px 20px;border-radius:30px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 4px 14px rgba(236,72,153,.35);transition:transform .2s,box-shadow .2s;display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(236,72,153,.45);}
 
-  /* Arabic calligraphic noise texture via SVG */
-  .bg-layer::after {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-  }
+/* ===== HERO ===== */
+.hero{background:linear-gradient(155deg,var(--pink-soft) 0%,#fce7f3 55%,#fff 100%);padding:56px 20px 48px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;left:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(244,114,182,.2) 0%,transparent 70%);border-radius:50%;}
+.hero::after{content:'';position:absolute;bottom:-50px;right:-50px;width:240px;height:240px;background:radial-gradient(circle,rgba(236,72,153,.15) 0%,transparent 70%);border-radius:50%;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--pink-light);color:var(--pink-dark);padding:6px 18px;border-radius:30px;font-size:13px;font-weight:700;margin-bottom:18px;border:1.5px solid rgba(236,72,153,.2);}
+.hero h1{font-size:clamp(26px,6vw,48px);font-weight:900;color:var(--text);line-height:1.25;margin-bottom:14px;position:relative;z-index:1;}
+.hero h1 span{color:var(--pink-dark);}
+.hero p{font-size:15px;color:var(--text-light);max-width:480px;margin:0 auto 28px;line-height:1.8;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.btn-primary{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;padding:13px 28px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;font-family:'Cairo',sans-serif;box-shadow:0 6px 20px rgba(236,72,153,.4);transition:transform .2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{transform:translateY(-3px);}
+.btn-outline{border:2px solid var(--pink-dark);color:var(--pink-dark);padding:11px 24px;border-radius:30px;text-decoration:none;font-weight:700;font-size:14px;font-family:'Cairo',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px;background:#fff;}
+.btn-outline:hover{background:var(--pink-light);}
+.hero-banner{margin:36px auto 0;max-width:680px;border-radius:var(--r);overflow:hidden;box-shadow:0 16px 48px rgba(236,72,153,.2);position:relative;z-index:1;border:3px solid rgba(236,72,153,.15);}
+  .hero-banner img{width:100%;height:420px;object-fit:cover;display:block;}
+.hero-banner-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(59,7,100,.75));padding:28px 20px 18px;color:#fff;text-align:right;}
+.hero-banner-overlay strong{font-size:17px;font-weight:900;display:block;}
+.hero-banner-overlay span{font-size:12px;opacity:.85;}
 
-  /* ── Orbiting particles ── */
-  .particle {
-    position: fixed;
-    border-radius: 50%;
-    pointer-events: none;
-    background: var(--gold);
-    opacity: 0;
-    animation: floatUp linear infinite;
-  }
-  @keyframes floatUp {
-    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
-    10%  { opacity: .4; }
-    90%  { opacity: .15; }
-    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
-  }
+/* STATS */
+.stats{background:var(--white);padding:28px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin:0 auto;}
+.stat-card{background:var(--pink-soft);border-radius:var(--r);padding:18px 12px;text-align:center;border:1.5px solid rgba(236,72,153,.1);}
+.stat-card .s-icon{font-size:24px;margin-bottom:6px;}
+.stat-card strong{font-size:20px;font-weight:900;color:var(--pink-dark);display:block;}
+.stat-card span{font-size:11px;color:var(--text-light);font-weight:600;}
 
-  /* ── Main wrapper ── */
-  .wrapper {
-    position: relative; z-index: 1;
-    min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 60px 20px 80px;
-  }
+/* SECTION */
+section{padding:44px 20px;}
+.section-header{text-align:center;margin-bottom:28px;}
+.section-header h2{font-size:24px;font-weight:900;color:var(--text);}
+.section-header h2 span{color:var(--pink-dark);}
+.section-header p{color:var(--text-light);font-size:13px;margin-top:5px;}
+.divider{width:56px;height:4px;background:linear-gradient(90deg,var(--pink-dark),var(--pink));border-radius:4px;margin:10px auto 0;}
 
-  /* ── Card ── */
-  .card {
-    width: 100%; max-width: 460px;
-    opacity: 0; transform: translateY(40px);
-    animation: cardIn .9s cubic-bezier(.22,1,.36,1) .3s forwards;
-  }
-  @keyframes cardIn {
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* TG BANNER */
+.tg-banner{background:linear-gradient(135deg,#2AABEE,#1a8ecb);border-radius:var(--r);padding:24px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:680px;margin:0 auto 28px;box-shadow:0 8px 28px rgba(42,171,238,.25);flex-wrap:wrap;}
+.tg-banner-text{color:#fff;}
+.tg-banner-text strong{font-size:17px;font-weight:900;display:block;margin-bottom:3px;}
+.tg-banner-text span{font-size:12px;opacity:.9;}
+.tg-btn{background:#fff;color:#1a8ecb;border:none;padding:11px 22px;border-radius:30px;font-family:'Cairo',sans-serif;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:transform .2s;}
+.tg-btn:hover{transform:scale(1.05);}
 
-  /* ── Top ornament ── */
-  .ornament {
-    text-align: center; margin-bottom: 10px;
-    opacity: 0; animation: fadeIn .6s ease .8s forwards;
-  }
-  .ornament svg { width: 180px; opacity: .55; }
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px;max-width:720px;margin:0 auto;}
+.product-card{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1.5px solid rgba(236,72,153,.1);transition:transform .25s,box-shadow .25s;position:relative;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(236,72,153,.18);}
+.product-img{width:100%;height:155px;object-fit:cover;display:block;background:var(--pink-light);}
+.product-img-ph{width:100%;height:155px;background:linear-gradient(135deg,var(--pink-light),#f9d0e7);display:flex;align-items:center;justify-content:center;font-size:38px;}
+.p-badge{position:absolute;top:9px;right:9px;background:var(--pink-dark);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.product-info{padding:11px;}
+.product-info h3{font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.4;}
+.product-tg{display:flex;align-items:center;gap:5px;background:linear-gradient(135deg,#2AABEE,#1a8ecb);color:#fff;border:none;border-radius:20px;padding:7px 10px;font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;width:100%;justify-content:center;transition:opacity .2s;}
+.product-tg:hover{opacity:.88;}
 
-  /* ── Logo / avatar area ── */
-  .avatar-wrap {
-    display: flex; justify-content: center; margin-bottom: 28px;
-    opacity: 0; animation: scaleIn .7s cubic-bezier(.34,1.56,.64,1) .5s forwards;
-  }
-  @keyframes scaleIn {
-    from { opacity: 0; transform: scale(.6); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-  .avatar-ring {
-    position: relative;
-    width: 130px; height: 130px;
-  }
-  .avatar-ring::before, .avatar-ring::after {
-    content: '';
-    position: absolute; inset: -6px;
-    border-radius: 50%;
-    border: 1.5px solid transparent;
-  }
-  .avatar-ring::before {
-    border-top-color: var(--gold);
-    border-right-color: var(--gold);
-    animation: spin 4s linear infinite;
-  }
-  .avatar-ring::after {
-    border-bottom-color: var(--gold-light);
-    border-left-color: var(--gold-light);
-    inset: -12px;
-    animation: spin 6s linear infinite reverse;
-    opacity: .4;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
+/* CATS */
+.cats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:680px;margin:0 auto;}
+.cat-card{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s;aspect-ratio:3/4;}
+.cat-card:hover{transform:scale(1.03);}
+.cat-img{width:100%;height:100%;object-fit:cover;display:block;}
+.cat-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:46px;}
+.cat-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(59,7,100,.85));padding:20px 10px 12px;text-align:center;color:#fff;}
+.cat-overlay strong{font-size:13px;font-weight:900;display:block;}
+.cat-overlay span{font-size:10px;opacity:.8;}
 
-  .avatar-inner {
-    width: 130px; height: 130px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #2a1e07 0%, #1a1206 100%);
-    border: 2px solid rgba(201,168,76,.3);
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-    box-shadow: 0 0 40px rgba(201,168,76,.2), inset 0 0 30px rgba(0,0,0,.5);
-  }
-  .avatar-inner img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-  }
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:680px;margin:0 auto;}
+.gallery-grid .big{grid-column:span 2;}
+.gallery-item{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:2px solid rgba(236,72,153,.1);}
+.gallery-item img{width:100%;height:190px;object-fit:cover;display:block;transition:transform .3s;}
+.gallery-item.big img{height:250px;}
+.gallery-item:hover img{transform:scale(1.04);}
+.g-ph{width:100%;height:190px;background:linear-gradient(135deg,var(--pink-light),#f5c0dc);display:flex;align-items:center;justify-content:center;font-size:46px;}
+.gallery-item.big .g-ph{height:250px;}
 
-  /* ── Name ── */
-  .store-name {
-    text-align: center; margin-bottom: 6px;
-    opacity: 0; animation: fadeIn .7s ease .7s forwards;
-  }
-  .store-name h1 {
-    font-family: 'Amiri', serif;
-    font-size: clamp(2.4rem, 8vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1;
-    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--cream-2) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    text-shadow: none;
-    letter-spacing: .02em;
-  }
-  .store-name .tagline {
-    font-size: .85rem;
-    font-weight: 300;
-    color: rgba(245,237,216,.5);
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    margin-top: 6px;
-    display: block;
-  }
+/* FEATURES */
+.features{background:var(--pink-soft);padding:40px 20px;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin:0 auto;}
+.feat-card{background:var(--white);border-radius:var(--r);padding:20px 12px;text-align:center;box-shadow:var(--shadow);}
+.feat-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--pink-light),#fda4cf);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 10px;color:var(--pink-dark);}
+.feat-card h3{font-size:12px;font-weight:800;color:var(--text);margin-bottom:3px;}
+.feat-card p{font-size:10px;color:var(--text-light);line-height:1.6;}
 
-  /* ── Divider ── */
-  .divider {
-    display: flex; align-items: center; gap: 12px;
-    margin: 20px 0 28px;
-    opacity: 0; animation: fadeIn .6s ease .9s forwards;
-  }
-  .divider-line {
-    flex: 1; height: 1px;
-    background: linear-gradient(to right, transparent, rgba(201,168,76,.4), transparent);
-  }
-  .divider-diamond {
-    width: 8px; height: 8px;
-    background: var(--gold);
-    transform: rotate(45deg);
-    box-shadow: 0 0 8px var(--gold);
-  }
+/* SOCIAL */
+.social-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px;margin:0 auto;}
+.social-card{border-radius:var(--r);padding:16px 14px;display:flex;align-items:center;gap:12px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:var(--shadow);}
+.social-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.12);}
+.social-card.tg{background:linear-gradient(135deg,#2AABEE,#1a8ecb);color:#fff;}
+.social-card.wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;}
+.social-card.fb{background:linear-gradient(135deg,#1877F2,#0d5dbf);color:#fff;}
+.social-card.tt{background:linear-gradient(135deg,#010101,#2d2d2d);color:#fff;}
+.s-icon-wrap{width:44px;height:44px;background:rgba(255,255,255,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.social-info strong{display:block;font-size:13px;font-weight:800;}
+.social-info span{font-size:11px;opacity:.85;}
 
-  /* ── Bio ── */
-  .bio {
-    text-align: center; margin-bottom: 32px;
-    opacity: 0; animation: fadeIn .6s ease 1s forwards;
-  }
-  .bio p {
-    font-size: .97rem;
-    line-height: 1.8;
-    color: rgba(245,237,216,.72);
-    font-weight: 400;
-  }
-  .bio .badge-row {
-    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px;
-  }
-  .badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 14px;
-    border-radius: 50px;
-    border: 1px solid rgba(201,168,76,.25);
-    background: rgba(201,168,76,.08);
-    font-size: .78rem;
-    color: var(--gold-light);
-    font-weight: 600;
-    letter-spacing: .03em;
-    transition: all .3s;
-  }
-  .badge:hover {
-    background: rgba(201,168,76,.16);
-    border-color: rgba(201,168,76,.5);
-    transform: translateY(-1px);
-  }
+/* ===== CONTACT — REDESIGNED ===== */
+.contact-section{background:linear-gradient(135deg,#3B0764,#6b21a8);padding:48px 20px;}
+.contact-section .section-header h2{color:#fff;}
+.contact-section .section-header p{color:rgba(255,255,255,.7);}
+.contact-section .divider{background:linear-gradient(90deg,#fda4cf,var(--pink));}
+.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:680px;margin:0 auto;}
 
-  /* ── Social Links ── */
-  .links-title {
-    text-align: center; margin-bottom: 18px;
-    opacity: 0; animation: fadeIn .6s ease 1.1s forwards;
-  }
-  .links-title span {
-    font-size: .72rem;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: rgba(245,237,216,.35);
-    font-weight: 600;
-  }
+.c-card{border-radius:var(--r);padding:22px 16px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden;}
+.c-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;}
+.c-card:hover{transform:translateY(-5px);}
+.c-card:hover::before{opacity:1;}
 
-  .links-grid {
-    display: flex; flex-direction: column; gap: 12px;
-  }
+.c-card.call{background:linear-gradient(135deg,#fff,#fdf2f8);box-shadow:0 8px 28px rgba(0,0,0,.12);}
+.c-card.call:hover{box-shadow:0 14px 36px rgba(236,72,153,.25);}
+.c-card.whatsapp{background:linear-gradient(135deg,#dcfce7,#bbf7d0);box-shadow:0 8px 28px rgba(0,0,0,.1);}
+.c-card.whatsapp:hover{box-shadow:0 14px 36px rgba(37,211,102,.3);}
 
-  .link-btn {
-    display: flex; align-items: center;
-    padding: 16px 22px;
-    border-radius: 16px;
-    text-decoration: none;
-    position: relative; overflow: hidden;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, border-color .2s ease;
-    opacity: 0; transform: translateX(30px);
-  }
-  .link-btn:hover {
-    transform: translateX(-4px) scale(1.015);
-  }
-  .link-btn:active { transform: scale(.97); }
+.c-icon-ring{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;flex-shrink:0;}
+.c-card.call .c-icon-ring{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;box-shadow:0 6px 18px rgba(236,72,153,.4);}
+.c-card.whatsapp .c-icon-ring{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 6px 18px rgba(37,211,102,.4);}
 
-  /* Shine sweep on hover */
-  .link-btn::after {
-    content: '';
-    position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent);
-    transition: left .5s ease;
-    pointer-events: none;
-  }
-  .link-btn:hover::after { left: 150%; }
+.c-icon-ring .ping{position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;opacity:0;animation:ping 2s ease-out infinite;}
+.c-card.call .c-icon-ring .ping{color:var(--pink);}
+.c-card.whatsapp .c-icon-ring .ping{color:#25D366;}
+@keyframes ping{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.5);opacity:0}}
 
-  .link-icon {
-    width: 42px; height: 42px; border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem;
-    flex-shrink: 0;
-    margin-left: 16px;
-  }
-  .link-info { flex: 1; }
-  .link-info .link-name {
-    font-size: .95rem; font-weight: 700;
-    display: block; color: var(--white);
-  }
-  .link-info .link-desc {
-    font-size: .75rem; font-weight: 400;
-    color: rgba(255,255,255,.5);
-    display: block; margin-top: 1px;
-  }
-  .link-arrow {
-    font-size: .8rem;
-    opacity: .4;
-    transition: opacity .2s, transform .2s;
-    color: var(--white);
-    margin-right: 4px;
-  }
-  .link-btn:hover .link-arrow { opacity: 1; transform: translateX(-4px); }
+.c-card-label{font-size:15px;font-weight:900;color:var(--text);}
+.c-card-sub{font-size:12px;color:#6b7280;direction:ltr;}
+.c-card-action{font-size:11px;font-weight:700;padding:6px 16px;border-radius:20px;}
+.c-card.call .c-card-action{background:var(--pink-light);color:var(--pink-dark);}
+.c-card.whatsapp .c-card-action{background:#dcfce7;color:#15803d;}
 
-  /* ── Platform Colors ── */
-  /* WhatsApp */
-  .btn-whatsapp {
-    background: linear-gradient(135deg, #0a1f12 0%, #071a0e 100%);
-    border-color: rgba(37,211,102,.2);
-    box-shadow: 0 4px 24px rgba(37,211,102,.08);
-  }
-  .btn-whatsapp:hover { box-shadow: 0 8px 32px rgba(37,211,102,.2); }
-  .btn-whatsapp .link-icon { background: rgba(37,211,102,.15); color: #25D366; }
+.map-card{grid-column:span 2;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.06));border:1.5px solid rgba(255,255,255,.2);border-radius:var(--r);padding:20px 22px;display:flex;align-items:center;gap:18px;text-decoration:none;color:#fff;transition:background .25s,transform .25s;backdrop-filter:blur(6px);}
+.map-card:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);}
+.map-icon-wrap{width:56px;height:56px;background:#EA4335;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(234,67,53,.4);}
+.map-info strong{font-size:15px;font-weight:900;display:block;margin-bottom:4px;}
+.map-info span{font-size:12px;opacity:.75;}
 
-  /* Instagram */
-  .btn-instagram {
-    background: linear-gradient(135deg, #1a0d18 0%, #150910 100%);
-    border-color: rgba(225,48,108,.2);
-    box-shadow: 0 4px 24px rgba(225,48,108,.08);
-  }
-  .btn-instagram:hover { box-shadow: 0 8px 32px rgba(225,48,108,.2); }
-  .btn-instagram .link-icon {
-    background: linear-gradient(135deg, rgba(253,29,29,.15), rgba(193,53,132,.15));
-    color: #f77737;
-  }
+/* ===== FOOTER ===== */
+footer{background:linear-gradient(135deg,#1a0030,#3B0764);padding:0;}
+.footer-top{padding:40px 24px 28px;max-width:680px;margin:0 auto;}
+.footer-logo-row{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.footer-logo-img{width:54px;height:54px;border-radius:14px;object-fit:cover;border:2px solid rgba(236,72,153,.4);}
+.footer-logo-fallback{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--pink-dark));display:none;align-items:center;justify-content:center;font-size:22px;color:#fff;border:2px solid rgba(236,72,153,.4);}
+.footer-brand strong{font-size:22px;font-weight:900;color:var(--pink);display:block;}
+.footer-brand span{font-size:12px;color:rgba(255,255,255,.5);}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:24px;max-width:440px;}
+.footer-social-row{display:flex;gap:10px;flex-wrap:wrap;}
+.f-s-btn{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;text-decoration:none;transition:transform .2s,opacity .2s;}
+.f-s-btn:hover{transform:scale(1.12);}
+.f-s-btn.tg{background:#2AABEE;}
+.f-s-btn.wa{background:#25D366;}
+.f-s-btn.fb{background:#1877F2;}
+.f-s-btn.tt{background:#010101;}
 
-  /* Facebook */
-  .btn-facebook {
-    background: linear-gradient(135deg, #0a0f1c 0%, #070c18 100%);
-    border-color: rgba(24,119,242,.2);
-    box-shadow: 0 4px 24px rgba(24,119,242,.08);
-  }
-  .btn-facebook:hover { box-shadow: 0 8px 32px rgba(24,119,242,.2); }
-  .btn-facebook .link-icon { background: rgba(24,119,242,.15); color: #1877F2; }
+.footer-divider{border:none;border-top:1px solid rgba(255,255,255,.1);margin:0 24px;}
+.footer-bottom{padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:680px;margin:0 auto;}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.45);}
+.footer-bottom .made-by{font-size:12px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:5px;}
+.footer-bottom .made-by span{color:var(--pink);font-weight:700;}
 
-  /* TikTok */
-  .btn-tiktok {
-    background: linear-gradient(135deg, #0a0a0a 0%, #060606 100%);
-    border-color: rgba(105,201,208,.2);
-    box-shadow: 0 4px 24px rgba(105,201,208,.05);
-  }
-  .btn-tiktok:hover { box-shadow: 0 8px 32px rgba(105,201,208,.18); }
-  .btn-tiktok .link-icon { background: rgba(105,201,208,.12); color: #69C9D0; }
+/* FLOATING */
+.float-tg{position:fixed;bottom:24px;left:24px;background:linear-gradient(135deg,#2AABEE,#1a8ecb);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 20px rgba(42,171,238,.45);text-decoration:none;z-index:200;animation:floatY 2.8s ease-in-out infinite;}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
-  /* YouTube */
-  .btn-youtube {
-    background: linear-gradient(135deg, #1a0a0a 0%, #150707 100%);
-    border-color: rgba(255,0,0,.18);
-    box-shadow: 0 4px 24px rgba(255,0,0,.06);
-  }
-  .btn-youtube:hover { box-shadow: 0 8px 32px rgba(255,0,0,.18); }
-  .btn-youtube .link-icon { background: rgba(255,0,0,.13); color: #FF0000; }
-
-  /* Snapchat */
-  .btn-snapchat {
-    background: linear-gradient(135deg, #1a1800 0%, #141200 100%);
-    border-color: rgba(255,252,0,.18);
-    box-shadow: 0 4px 24px rgba(255,252,0,.05);
-  }
-  .btn-snapchat:hover { box-shadow: 0 8px 32px rgba(255,252,0,.15); }
-  .btn-snapchat .link-icon { background: rgba(255,252,0,.12); color: #FFFC00; }
-
-  /* Telegram */
-  .btn-telegram {
-    background: linear-gradient(135deg, #071525 0%, #051020 100%);
-    border-color: rgba(0,136,204,.2);
-    box-shadow: 0 4px 24px rgba(0,136,204,.06);
-  }
-  .btn-telegram:hover { box-shadow: 0 8px 32px rgba(0,136,204,.2); }
-  .btn-telegram .link-icon { background: rgba(0,136,204,.15); color: #0088CC; }
-
-  /* Phone */
-  .btn-phone {
-    background: linear-gradient(135deg, #1a1507 0%, #140f03 100%);
-    border-color: rgba(201,168,76,.25);
-    box-shadow: 0 4px 24px rgba(201,168,76,.08);
-  }
-  .btn-phone:hover { box-shadow: 0 8px 32px rgba(201,168,76,.2); }
-  .btn-phone .link-icon { background: rgba(201,168,76,.15); color: var(--gold); }
-
-  /* Location */
-  .btn-location {
-    background: linear-gradient(135deg, #0d1a1a 0%, #091414 100%);
-    border-color: rgba(52,211,153,.2);
-    box-shadow: 0 4px 24px rgba(52,211,153,.06);
-  }
-  .btn-location:hover { box-shadow: 0 8px 32px rgba(52,211,153,.18); }
-  .btn-location .link-icon { background: rgba(52,211,153,.13); color: #34D399; }
-
-  /* ── Stagger animation for links ── */
-  .link-btn:nth-child(1)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.1s forwards; }
-  .link-btn:nth-child(2)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.2s forwards; }
-  .link-btn:nth-child(3)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.3s forwards; }
-  .link-btn:nth-child(4)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.4s forwards; }
-  .link-btn:nth-child(5)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.5s forwards; }
-  .link-btn:nth-child(6)  { animation: slideIn .6s cubic-bezier(.22,1,.36,1) 1.6s forwards; }
-  @keyframes slideIn {
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  /* ── Footer ── */
-  .footer {
-    margin-top: 40px; text-align: center;
-    opacity: 0; animation: fadeIn .6s ease 2.1s forwards;
-  }
-  .footer-ornament { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 14px; }
-  .footer-ornament span { font-family: 'Amiri', serif; font-size: 1.5rem; color: rgba(201,168,76,.35); }
-  .footer p {
-    font-size: .72rem;
-    color: rgba(245,237,216,.2);
-    letter-spacing: .1em;
-  }
-
-  .ks-credit {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: .65rem;
-    color: rgba(245,237,216,.18);
-    text-decoration: none;
-    letter-spacing: .12em;
-    transition: color .3s;
-  }
-  .ks-credit:hover { color: rgba(201,168,76,.5); }
-
-  @keyframes fadeIn { to { opacity: 1; } }
-
-  /* ── Color glow on click (per platform) ── */
-  .link-btn:active { transform: scale(.97); }
-
-  .btn-telegram.pressed   { box-shadow: 0 0 0 2px rgba(0,136,204,.7),   0 0 24px rgba(0,136,204,.5)   !important; border-color: rgba(0,136,204,.8)   !important; }
-  .btn-facebook.pressed   { box-shadow: 0 0 0 2px rgba(24,119,242,.7),  0 0 24px rgba(24,119,242,.5)  !important; border-color: rgba(24,119,242,.8)  !important; }
-  .btn-tiktok.pressed     { box-shadow: 0 0 0 2px rgba(105,201,208,.7), 0 0 24px rgba(105,201,208,.5) !important; border-color: rgba(105,201,208,.8) !important; }
-  .btn-whatsapp.pressed   { box-shadow: 0 0 0 2px rgba(37,211,102,.7),  0 0 24px rgba(37,211,102,.5)  !important; border-color: rgba(37,211,102,.8)  !important; }
-  .btn-phone.pressed      { box-shadow: 0 0 0 2px rgba(201,168,76,.8),  0 0 24px rgba(201,168,76,.6)  !important; border-color: rgba(201,168,76,.9)  !important; }
-  .btn-location.pressed   { box-shadow: 0 0 0 2px rgba(52,211,153,.7),  0 0 24px rgba(52,211,153,.5)  !important; border-color: rgba(52,211,153,.8)  !important; }
-
-  /* ── Ripple effect ── */
-  .ripple {
-    position: absolute; border-radius: 50%;
-    width: 10px; height: 10px;
-    background: rgba(255,255,255,.25);
-    transform: scale(0);
-    animation: rippleAnim .6s linear;
-    pointer-events: none;
-  }
-  @keyframes rippleAnim {
-    to { transform: scale(20); opacity: 0; }
-  }
-
-  /* ── Cursor glow ── */
-  .cursor-glow {
-    position: fixed; pointer-events: none;
-    width: 300px; height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,168,76,.06) 0%, transparent 70%);
-    transform: translate(-50%,-50%);
-    z-index: 0;
-    transition: transform .1s linear;
-  }
+@media(max-width:480px){
+  .social-links{grid-template-columns:1fr;}
+  .contact-cards{grid-template-columns:1fr;}
+  .map-card{grid-column:span 1;}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gallery-grid .big{grid-column:span 1;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
 </style>
 </head>
 <body>
 
-<div class="bg-layer"></div>
-<div class="cursor-glow" id="cursorGlow"></div>
-
-<div class="wrapper">
-  <div class="card">
-
-    <!-- Ornament top -->
-    <div class="ornament">
-      <svg viewBox="0 0 300 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="0" y1="20" x2="110" y2="20" stroke="url(#g1)" stroke-width="1"/>
-        <polygon points="130,10 140,20 130,30 120,20" fill="#C9A84C" opacity=".7"/>
-        <polygon points="150,14 158,20 150,26 142,20" fill="#E8C97A" opacity=".5"/>
-        <polygon points="170,10 180,20 170,30 160,20" fill="#C9A84C" opacity=".7"/>
-        <line x1="190" y1="20" x2="300" y2="20" stroke="url(#g2)" stroke-width="1"/>
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#C9A84C" stop-opacity="0"/>
-            <stop offset="1" stop-color="#C9A84C" stop-opacity=".6"/>
-          </linearGradient>
-          <linearGradient id="g2" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#C9A84C" stop-opacity=".6"/>
-            <stop offset="1" stop-color="#C9A84C" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
-
-    <!-- Avatar -->
-    <div class="avatar-wrap">
-      <div class="avatar-ring">
-        <div class="avatar-inner">
-          <img src="https://iili.io/Btovltf.png" alt="جملة ونص">
-        </div>
-      </div>
-    </div>
-
-    <!-- Name -->
-    <div class="store-name">
-      <h1>جملة ونص</h1>
-      <span class="tagline">ملابس · أزياء · موضة</span>
-    </div>
-
-    <!-- Divider -->
-    <div class="divider">
-      <div class="divider-line"></div>
-      <div class="divider-diamond"></div>
-      <div class="divider-line"></div>
-    </div>
-
-    <!-- Bio -->
-    <div class="bio">
-      <p>أحدث صيحات الموضة بأفضل الأسعار 🌟<br>ملابس عالية الجودة لكل المقاسات</p>
-      <div class="badge-row">
-        <span class="badge"><i class="fa-solid fa-star" style="font-size:.7rem"></i> جودة عالية</span>
-        <span class="badge"><i class="fa-solid fa-truck" style="font-size:.7rem"></i> توصيل سريع</span>
-        <span class="badge"><i class="fa-solid fa-tag" style="font-size:.7rem"></i> أسعار منافسة</span>
-      </div>
-    </div>
-
-    <!-- Links title -->
-    <div class="links-title"><span>تواصل معنا</span></div>
-
-    <!-- Social Links -->
-    <div class="links-grid">
-
-      <a href="https://t.me/+mjOhl2Hc8BlmODVk" class="link-btn btn-telegram" target="_blank">
-        <div class="link-icon"><i class="fa-brands fa-telegram"></i></div>
-        <div class="link-info">
-          <span class="link-name">تيليجرام</span>
-          <span class="link-desc">قناة العروض والأوفرات</span>
-        </div>
-        <i class="fa-solid fa-chevron-left link-arrow"></i>
-      </a>
-
-      <a href="https://www.facebook.com/share/15pGSAPQW4K/" class="link-btn btn-facebook" target="_blank">
-        <div class="link-icon"><i class="fa-brands fa-facebook"></i></div>
-        <div class="link-info">
-          <span class="link-name">فيسبوك</span>
-          <span class="link-desc">صفحتنا الرسمية</span>
-        </div>
-        <i class="fa-solid fa-chevron-left link-arrow"></i>
-      </a>
-
-      <a href="https://www.tiktok.com/@jomlawnos?_r=1&_t=ZS-96AoLEMKrC5" class="link-btn btn-tiktok" target="_blank">
-        <div class="link-icon"><i class="fa-brands fa-tiktok"></i></div>
-        <div class="link-info">
-          <span class="link-name">تيك توك</span>
-          <span class="link-desc">فيديوهات المنتجات</span>
-        </div>
-        <i class="fa-solid fa-chevron-left link-arrow"></i>
-      </a>
-
-      <a href="https://whatsapp.com/channel/0029VaZzuN78qIzq89Hvf646" class="link-btn btn-whatsapp" target="_blank">
-        <div class="link-icon"><i class="fa-brands fa-whatsapp"></i></div>
-        <div class="link-info">
-          <span class="link-name">قناة الواتس اب</span>
-          <span class="link-desc">اشترك في قناتنا لمتابعة كل جديد</span>
-        </div>
-        <i class="fa-solid fa-chevron-left link-arrow"></i>
-      </a>
-
-      <a href="tel:+201217776455" class="link-btn btn-phone">
-        <div class="link-icon"><i class="fa-solid fa-phone"></i></div>
-        <div class="link-info">
-          <span class="link-name">اتصل بنا</span>
-          <span class="link-desc">01217776455</span>
-        </div>
-        <i class="fa-solid fa-chevron-left link-arrow"></i>
-      </a>
-
-      <a href="https://maps.google.com/?q=جملة+ونص" class="link-btn btn-location" target="_blank">
-        <div class="link-icon"><i class="fa-solid fa-location-dot"></i></div>
-        <div class="link-info">
-          <span class="link-name">موقعنا</span>
-          <span class="link-desc">اضغط لعرض على الخريطة</span>
-        </div>
-        <i class="fa-solid fa-chevron-left link-arrow"></i>
-      </a>
-
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-      <div class="footer-ornament">
-        <span></span>
-        <div style="height:1px;width:60px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.3),transparent)"></div>
-        <span></span>
-      </div>
-      <p>© 2025 جملة ونص · جميع الحقوق محفوظة</p>
-      <a href="https://karimsalah44.netlify.app/" class="ks-credit" target="_blank">صنع بواسطة KS</a>
-    </div>
-
+<!-- TOP TICKER -->
+<div class="top-ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><i class="fas fa-star"></i>جودة عالية مضمونة</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fas fa-truck-fast"></i>توصيل لجميع محافظات مصر</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fas fa-tags"></i>أسعار الجملة الأقل في السوق</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fab fa-telegram"></i>صور يومية على قناة التليجرام</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fas fa-heart"></i>ملابس بنات وأولاد لكل المقاسات</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fas fa-fire"></i>عروض وخصومات يومية</div><span class="ticker-dot">●</span>
+    <!-- repeat for seamless loop -->
+    <div class="ticker-item"><i class="fas fa-star"></i>جودة عالية مضمونة</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fas fa-truck-fast"></i>توصيل لجميع محافظات مصر</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fas fa-tags"></i>أسعار الجملة الأقل في السوق</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fab fa-telegram"></i>صور يومية على قناة التليجرام</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fas fa-heart"></i>ملابس بنات وأولاد لكل المقاسات</div><span class="ticker-dot">●</span>
+    <div class="ticker-item"><i class="fas fa-fire"></i>عروض وخصومات يومية</div><span class="ticker-dot">●</span>
   </div>
 </div>
 
-<script>
-  // ── Floating particles
-  function createParticle() {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = Math.random() * 4 + 2;
-    p.style.cssText = `
-      width:${size}px; height:${size}px;
-      left:${Math.random()*100}vw;
-      animation-duration:${8+Math.random()*12}s;
-      animation-delay:${Math.random()*5}s;
-    `;
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 25000);
-  }
-  setInterval(createParticle, 600);
-  for(let i=0;i<8;i++) setTimeout(createParticle, i*200);
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-img-wrap">
+      <!-- ضع رابط لوجو المحل هنا -->
+      <img src="https://iili.io/Btk8WoG.png" alt="لوجو جملة ونص"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="logo-img-fallback"><i class="fa-solid fa-shirt"></i></div>
+    </div>
+    <div class="logo-text-wrap">
+      <strong>جملة ونص</strong>
+      <span>ملابس أطفال</span>
+    </div>
+  </a>
+  <a href="https://t.me/+mjOhl2Hc8BlmODVk" target="_blank" class="nav-cta">
+    <i class="fab fa-telegram"></i> تابعنا
+  </a>
+</nav>
 
-  // ── Cursor glow
-  const glow = document.getElementById('cursorGlow');
-  document.addEventListener('mousemove', e => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top  = e.clientY + 'px';
-  });
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><i class="fa-solid fa-award"></i> الأفضل في السوق</div>
+  <h1>ملابس الأطفال<br><span>بأسعار الجملة 🎀</span></h1>
+  <p>أحدث صيحات الموضة لأطفالك · جودة عالية · أسعار لا تُقاوم</p>
+  <div class="hero-btns">
+    <a href="https://t.me/+mjOhl2Hc8BlmODVk" target="_blank" class="btn-primary">
+      <i class="fab fa-telegram"></i> قناة التليجرام
+    </a>
+    <a href="tel:01288898169" class="btn-outline">
+      <i class="fas fa-phone"></i> اتصل بنا
+    </a>
+  </div>
+  <div class="hero-banner">
+    <img src="https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?w=800&q=80" alt="ملابس أطفال"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div style="display:none;width:100%;height:300px;background:linear-gradient(135deg,#fce7f3,#f9a8d4);align-items:center;justify-content:center;font-size:64px;">👗</div>
+    <div class="hero-banner-overlay">
+      <strong>أحدث الكولكشنات 2025</strong>
+      <span>تابع قناتنا لمتابعة كل جديد</span>
+    </div>
+  </div>
+</section>
 
-  // ── Glow press effect on buttons
-  document.querySelectorAll('.link-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      // ripple
-      const r = document.createElement('span');
-      r.className = 'ripple';
-      const rect = this.getBoundingClientRect();
-      r.style.left = (e.clientX - rect.left - 5) + 'px';
-      r.style.top  = (e.clientY - rect.top  - 5) + 'px';
-      this.appendChild(r);
-      setTimeout(() => r.remove(), 700);
-      // glow press
-      this.classList.add('pressed');
-      setTimeout(() => this.classList.remove('pressed'), 600);
-    });
-  });
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-card"><div class="s-icon">😊</div><strong>+500</strong><span>عميل راضي</span></div>
+  <div class="stat-card"><div class="s-icon">🏭</div><strong>+130</strong><span>مصنع شريك</span></div>
+  <div class="stat-card"><div class="s-icon">⭐</div><strong>5/5</strong><span>تقييم العملاء</span></div>
+</div>
 
-  // ── Gold shimmer on title every few seconds
-  const title = document.querySelector('.store-name h1');
-  setInterval(() => {
-    title.style.filter = 'brightness(1.3)';
-    setTimeout(() => title.style.filter = '', 600);
-  }, 4000);
-</script>
+<!-- FACTORIES BANNER -->
+<div style="max-width:680px;margin:0 auto 4px;padding:0 20px;">
+  <div style="background:linear-gradient(135deg,#3B0764,#6b21a8);border-radius:18px;padding:22px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 28px rgba(59,7,100,.25);">
+    <div style="width:54px;height:54px;background:rgba(255,255,255,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">🏭</div>
+    <div style="color:#fff;">
+      <strong style="font-size:16px;font-weight:900;display:block;margin-bottom:4px;">أكتر من 130 مصنع شريك</strong>
+      <span style="font-size:12px;opacity:.85;line-height:1.7;display:block;">مصانع مصرية 🇪🇬 · سورية 🇸🇾 · تركية 🇹🇷 وأكتر — أضمنلك أحسن جودة بأقل سعر</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section>
+  <div class="tg-banner">
+    <div class="tg-banner-text">
+      <strong>📸 صور المنتجات على التليجرام</strong>
+      <span>انضم لقناتنا وشوف أحدث الموديلات والعروض يومياً</span>
+    </div>
+    <a href="https://t.me/+mjOhl2Hc8BlmODVk" target="_blank" class="tg-btn">
+      <i class="fab fa-telegram"></i> اشترك الآن
+    </a>
+  </div>
+  <div class="section-header">
+    <h2>من <span>منتجاتنا</span></h2>
+    <p>كل الصور والتفاصيل على قناة التليجرام</p>
+    <div class="divider"></div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="p-badge">جديد</div>
+      <img class="product-img" src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="product-img-ph" style="display:none;">👗</div>
+      <div class="product-info"><h3>تيشيرتات بنات صيفي</h3><a href="https://t.me/your_channel" target="_blank" class="product-tg"><i class="fab fa-telegram"></i> شوف على التليجرام</a></div>
+    </div>
+    <div class="product-card">
+      <div class="p-badge">أوفر</div>
+      <img class="product-img" src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=400&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="product-img-ph" style="display:none;">👕</div>
+      <div class="product-info"><h3>طقم أولاد كاجوال</h3><a href="https://t.me/your_channel" target="_blank" class="product-tg"><i class="fab fa-telegram"></i> شوف على التليجرام</a></div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="product-img-ph" style="display:none;">👘</div>
+      <div class="product-info"><h3>فساتين أطفال كلاسيك</h3><a href="https://t.me/your_channel" target="_blank" class="product-tg"><i class="fab fa-telegram"></i> شوف على التليجرام</a></div>
+    </div>
+    <div class="product-card">
+      <div class="p-badge">جملة</div>
+      <img class="product-img" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="product-img-ph" style="display:none;">🧥</div>
+      <div class="product-info"><h3>طقم شتوي دافي</h3><a href="https://t.me/your_channel" target="_blank" class="product-tg"><i class="fab fa-telegram"></i> شوف على التليجرام</a></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:22px;">
+    <a href="https://t.me/+mjOhl2Hc8BlmODVk" target="_blank" class="btn-primary" style="display:inline-flex;">
+      <i class="fab fa-telegram"></i> شوف كل المنتجات
+    </a>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section style="background:var(--pink-soft);">
+  <div class="section-header">
+    <h2>تسوق حسب <span>الفئة</span></h2>
+    <p>بنات · أولاد · أطفال صغار</p>
+    <div class="divider"></div>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="cat-ph" style="display:none;background:linear-gradient(135deg,#fce7f3,#f9a8d4);">👧</div>
+      <div class="cat-overlay"><strong>بنات</strong><span>موديلات رائعة</span></div>
+    </div>
+    <div class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="cat-ph" style="display:none;background:linear-gradient(135deg,#dbeafe,#93c5fd);">👦</div>
+      <div class="cat-overlay"><strong>أولاد</strong><span>شيك وعملي</span></div>
+    </div>
+    <div class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="cat-ph" style="display:none;background:linear-gradient(135deg,#d1fae5,#6ee7b7);">👶</div>
+      <div class="cat-overlay"><strong>صغار</strong><span>ناعم ومريح</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="section-header">
+    <h2>من <span>المحل</span></h2>
+    <p>شوف المحل والبضاعة بنفسك</p>
+    <div class="divider"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item big">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="g-ph" style="height:250px;display:none;">🏪</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="g-ph" style="display:none;">👗</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1467043198406-dc953a3defa0?w=400&q=75" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="g-ph" style="display:none;">👕</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="section-header">
+    <h2>ليه <span>جملة ونص؟</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon"><i class="fas fa-medal"></i></div>
+      <h3>جودة عالية</h3>
+      <p>خامات ممتازة ومضمونة</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i class="fas fa-truck-fast"></i></div>
+      <h3>توصيل سريع</h3>
+      <p>لجميع محافظات مصر</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon"><i class="fas fa-tags"></i></div>
+      <h3>أسعار الجملة</h3>
+      <p>أرخص من السوق</p>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL -->
+<section>
+  <div class="section-header">
+    <h2>تابعنا على <span>السوشيال ميديا</span></h2>
+    <p>شوف أحدث المنتجات والعروض يومياً</p>
+    <div class="divider"></div>
+  </div>
+  <div class="social-links">
+    <a href="https://t.me/+mjOhl2Hc8BlmODVk" target="_blank" class="social-card tg">
+      <div class="s-icon-wrap"><i class="fab fa-telegram"></i></div>
+      <div class="social-info"><strong>قناة التليجرام</strong><span>صور المنتجات والعروض</span></div>
+    </a>
+    <a href="https://whatsapp.com/channel/0029VaZzuN78qIzq89Hvf646" target="_blank" class="social-card wa">
+      <div class="s-icon-wrap"><i class="fab fa-whatsapp"></i></div>
+      <div class="social-info"><strong>قناة الواتساب</strong><span>اشترك لمتابعة كل جديد</span></div>
+    </a>
+    <a href="https://www.facebook.com/share/15pGSAPQW4K/" target="_blank" class="social-card fb">
+      <div class="s-icon-wrap"><i class="fab fa-facebook"></i></div>
+      <div class="social-info"><strong>فيسبوك</strong><span>صفحتنا الرسمية</span></div>
+    </a>
+    <a href="https://www.tiktok.com/@jomlawnos?_r=1&_t=ZS-96AoLEMKrC5" target="_blank" class="social-card tt">
+      <div class="s-icon-wrap"><i class="fab fa-tiktok"></i></div>
+      <div class="social-info"><strong>تيك توك</strong><span>فيديوهات المنتجات</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section">
+  <div class="section-header">
+    <h2>تواصل <span style="color:#fda4cf;">معنا</span></h2>
+    <p>احنا هنا عشانك — تواصل بالطريقة اللي تناسبك</p>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-cards">
+    <!-- CALL -->
+    <a href="tel:01288898169" class="c-card call">
+      <div class="c-icon-ring">
+        <div class="ping"></div>
+        <i class="fas fa-phone"></i>
+      </div>
+      <div class="c-card-label">اتصل بنا</div>
+      <div class="c-card-sub">01288898169</div>
+      <div class="c-card-action">اضغط للاتصال</div>
+    </a>
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/201288898169" target="_blank" class="c-card whatsapp">
+      <div class="c-icon-ring">
+        <div class="ping"></div>
+        <i class="fab fa-whatsapp"></i>
+      </div>
+      <div class="c-card-label">واتساب</div>
+      <div class="c-card-sub">01288898169</div>
+      <div class="c-card-action">ابدأ محادثة</div>
+    </a>
+    <!-- MAP -->
+    <a href="https://maps.app.goo.gl/HJUf6VCkabKvjTFF7" target="_blank" class="map-card">
+      <div class="map-icon-wrap"><i class="fas fa-location-dot"></i></div>
+      <div class="map-info">
+        <strong>موقعنا على الخريطة</strong>
+        <span>اضغط لعرض الموقع على جوجل ماب</span>
+      </div>
+      <i class="fas fa-chevron-left" style="margin-right:auto;opacity:.5;font-size:14px;"></i>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo-row">
+      <img class="footer-logo-img" src="https://iili.io/Btk8WoG.png" alt="لوجو"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="footer-logo-fallback"><i class="fa-solid fa-shirt"></i></div>
+      <div class="footer-brand">
+        <strong>جملة ونص</strong>
+        <span>ملابس أطفال · جملة وقطاعي</span>
+      </div>
+    </div>
+    <p class="footer-desc">
+      أفضل ملابس الأطفال بأسعار الجملة · جودة مضمونة وتوصيل سريع لجميع أنحاء مصر.<br>
+      تابع قناتنا على التليجرام لمتابعة أحدث الموديلات والعروض يومياً.
+    </p>
+    <div class="footer-social-row">
+      <a href="https://t.me/+mjOhl2Hc8BlmODVk" target="_blank" class="f-s-btn tg" title="تليجرام"><i class="fab fa-telegram"></i></a>
+      <a href="https://whatsapp.com/channel/0029VaZzuN78qIzq89Hvf646" target="_blank" class="f-s-btn wa" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.facebook.com/share/15pGSAPQW4K/" target="_blank" class="f-s-btn fb" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.tiktok.com/@jomlawnos?_r=1&_t=ZS-96AoLEMKrC5" target="_blank" class="f-s-btn tt" title="تيك توك"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    <p>© 2025 جملة ونص · جميع الحقوق محفوظة</p>
+    <div class="made-by"><i class="fas fa-code"></i> صنع بواسطة <a href="https://your-website.com" target="_blank" style="color:var(--pink);font-weight:700;text-decoration:none;">KS</a></div>
+  </div>
+</footer>
+
+<!-- FLOATING TG -->
+<a href="https://t.me/+mjOhl2Hc8BlmODVk" target="_blank" class="float-tg" title="قناة التليجرام">
+  <i class="fab fa-telegram"></i>
+</a>
 </body>
 </html>
